@@ -237,6 +237,20 @@ nav{position:fixed;top:0;left:0;right:0;z-index:1000;height:64px;background:rgba
 @media(max-width:900px){.yt-rank{right:4px}}
 @media(max-width:380px){.yt-thumb{width:104px;height:58px}.yt-row{height:82px}.yt-list{height:344px}.yt-info b{font-size:12px}}
 
+
+
+/* LIVE CLOCK */
+.live-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.live-title{font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--txt2)}
+.live-clock{display:inline-flex;align-items:center;gap:4px;font-size:12px;color:var(--txt2);font-variant-numeric:tabular-nums;background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.25);padding:4px 10px;border-radius:20px;font-weight:700;letter-spacing:.02em}
+.live-clock em{font-style:normal;color:var(--txt3);font-weight:500;margin:0 2px 0 4px}
+.live-clock b{color:#fff;font-weight:800}
+.live-dot{width:7px;height:7px;border-radius:50%;background:#EF4444;margin-right:2px;animation:blinkdot 1s steps(2,start) infinite}
+.blink{font-style:normal;color:#fff;animation:blinkc 1s steps(2,start) infinite}
+@keyframes blinkc{to{opacity:.15}}
+@keyframes blinkdot{to{opacity:.2}}
+@media(prefers-reduced-motion:reduce){.blink,.live-dot{animation:none}}
+
 /* SECTION */
 .section{padding:80px 24px}
 .section-inner{max-width:1140px;margin:0 auto}
@@ -281,7 +295,9 @@ nav{position:fixed;top:0;left:0;right:0;z-index:1000;height:64px;background:rgba
 .video-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
 .video-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
 .video-thumb{aspect-ratio:16/9;background:linear-gradient(135deg,rgba(37,99,235,.1),rgba(139,92,246,.1));display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
-.video-thumb-shorts{aspect-ratio:9/16;max-height:280px}
+.video-thumb-shorts{aspect-ratio:9/16;max-height:none}
+.shorts-grid{grid-template-columns:repeat(4,1fr)}
+@media(max-width:900px){.shorts-grid{grid-template-columns:repeat(2,1fr);gap:12px}}
 .video-placeholder{text-align:center;color:var(--txt3)}
 .play-icon{width:56px;height:56px;border-radius:50%;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;margin:0 auto 10px;font-size:22px;border:1px solid rgba(255,255,255,.12)}
 .video-placeholder p{font-size:12px}
@@ -442,10 +458,10 @@ footer{background:#050609;border-top:1px solid var(--border);padding:40px 24px;t
       <a href="#video" class="btn-secondary">📹 영상제작 보기</a>
     </div>
     <div class="hero-stats">
-      <div class="stat"><div class="stat-num"><span>5</span>만+</div><div class="stat-label">누적 SEO 작업 영상</div></div>
-      <div class="stat"><div class="stat-num"><span>24</span>h</div><div class="stat-label">결과 확인 가능</div></div>
+      <div class="stat"><div class="stat-num"><span>2.4</span>만+</div><div class="stat-label">처리 영상 수</div></div>
+      <div class="stat"><div class="stat-num"><span>4.2</span>배</div><div class="stat-label">평균 조회수 증가</div></div>
+      <div class="stat"><div class="stat-num"><span>24</span>h</div><div class="stat-label">내 노출 변화</div></div>
       <div class="stat"><div class="stat-num"><span>0</span>원</div><div class="stat-label">무료 견적 상담</div></div>
-      <div class="stat"><div class="stat-num"><span>8</span>년+</div><div class="stat-label">유튜브 마케팅 경력</div></div>
     </div>
     </div>
     <div class="rank-visual" aria-hidden="true">
@@ -502,7 +518,7 @@ footer{background:#050609;border-top:1px solid var(--border);padding:40px 24px;t
 
     <div class="detail-block">
       <div class="detail-visual">
-        <p style="font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--txt3);margin-bottom:14px">📊 상위노출 현황</p>
+        <div class="live-head"><span class="live-title">📊 상위노출 현황</span><span class="live-clock"><i class="live-dot"></i>LIVE <em id="clkD"></em> <b id="clkH">--</b><i class="blink">:</i><b id="clkM">--</b><i class="blink">:</i><b id="clkS">--</b></span></div>
         <div class="rank-list">
           <div class="rank-item"><div class="rank-num rank-1">✓</div><div class="rank-kw">단독주택</div><div class="rank-badge">상위노출</div></div>
           <div class="rank-item"><div class="rank-num rank-1">✓</div><div class="rank-kw">부업</div><div class="rank-badge">상위노출</div></div>
@@ -587,56 +603,44 @@ footer{background:#050609;border-top:1px solid var(--border);padding:40px 24px;t
     </div>
 
     <div id="tab-shorts" style="display:none">
-      <div class="video-grid">
+      <div class="video-grid shorts-grid">
         <div class="video-card">
-          <div class="video-thumb video-thumb-shorts" style="max-height:320px">
-            <div class="video-placeholder">
-              <div class="play-icon">▶</div>
-              <p>주식 쇼츠<br>업로드 예정</p>
-            </div>
+          <div class="video-thumb video-thumb-shorts">
+            <iframe src="https://www.tiktok.com/embed/v2/7710884291139374356" title="주식 쇼츠 영상 1" loading="lazy" frameborder="0" allow="encrypted-media; fullscreen" allowfullscreen scrolling="no" style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe>
           </div>
           <div class="video-info">
             <div class="video-genre">주식 쇼츠</div>
-            <h4>오늘 급등주 이유 30초 요약</h4>
+            <h4>주식 쇼츠 영상 1</h4>
             <p>Shorts 60초 이내 · 자막·후킹 포함</p>
           </div>
         </div>
         <div class="video-card">
-          <div class="video-thumb video-thumb-shorts" style="max-height:320px">
-            <div class="video-placeholder">
-              <div class="play-icon">▶</div>
-              <p>부동산 쇼츠<br>업로드 예정</p>
-            </div>
+          <div class="video-thumb video-thumb-shorts">
+            <iframe src="https://www.tiktok.com/embed/v2/7710972728974691585" title="주식 쇼츠 영상 2" loading="lazy" frameborder="0" allow="encrypted-media; fullscreen" allowfullscreen scrolling="no" style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe>
+          </div>
+          <div class="video-info">
+            <div class="video-genre">주식 쇼츠</div>
+            <h4>주식 쇼츠 영상 2</h4>
+            <p>Shorts 60초 이내 · 자막·후킹 포함</p>
+          </div>
+        </div>
+        <div class="video-card">
+          <div class="video-thumb video-thumb-shorts">
+            <iframe src="https://www.tiktok.com/embed/v2/7712029298160389394" title="부동산 쇼츠 영상 1" loading="lazy" frameborder="0" allow="encrypted-media; fullscreen" allowfullscreen scrolling="no" style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe>
           </div>
           <div class="video-info">
             <div class="video-genre">부동산 쇼츠</div>
-            <h4>지금 집 사면 손해일까? 1분 핵심 정리</h4>
+            <h4>부동산 쇼츠 영상 1</h4>
             <p>Shorts 60초 이내 · 자막·후킹 포함</p>
           </div>
         </div>
         <div class="video-card">
-          <div class="video-thumb video-thumb-shorts" style="max-height:320px">
-            <div class="video-placeholder">
-              <div class="play-icon">▶</div>
-              <p>재테크 쇼츠<br>업로드 예정</p>
-            </div>
+          <div class="video-thumb video-thumb-shorts">
+            <iframe src="https://www.youtube.com/embed/5y9rnUhI20A" title="부동산 쇼츠 영상 2" loading="lazy" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen scrolling="no" style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe>
           </div>
           <div class="video-info">
-            <div class="video-genre">재테크 쇼츠</div>
-            <h4>월 100만원 굴리는 법 — 직장인 현실 포트폴리오</h4>
-            <p>Shorts 60초 이내 · 자막·후킹 포함</p>
-          </div>
-        </div>
-        <div class="video-card">
-          <div class="video-thumb video-thumb-shorts" style="max-height:320px">
-            <div class="video-placeholder">
-              <div class="play-icon">▶</div>
-              <p>코인 쇼츠<br>업로드 예정</p>
-            </div>
-          </div>
-          <div class="video-info">
-            <div class="video-genre">코인 쇼츠</div>
-            <h4>비트코인 지금 사도 될까? 30초 분석</h4>
+            <div class="video-genre">부동산 쇼츠</div>
+            <h4>부동산 쇼츠 영상 2</h4>
             <p>Shorts 60초 이내 · 자막·후킹 포함</p>
           </div>
         </div>
@@ -1082,6 +1086,19 @@ document.getElementById('contactForm').addEventListener('submit', function(e) {
   layout();
   if(reduce){order=[mine].concat(init.filter(r=>r!==mine));layout();return;}
   setTimeout(step,1300);
+})();
+
+
+// Live clock (Seoul time)
+(function(){
+  const d=document.getElementById('clkD');if(!d)return;
+  const f=new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});
+  function tick(){const p={};f.formatToParts(new Date()).forEach(x=>p[x.type]=x.value);
+    d.textContent=p.year+'.'+p.month+'.'+p.day;
+    document.getElementById('clkH').textContent=p.hour==='24'?'00':p.hour;
+    document.getElementById('clkM').textContent=p.minute;
+    document.getElementById('clkS').textContent=p.second;}
+  tick();setInterval(tick,1000);
 })();
 
 // Hero particle network
